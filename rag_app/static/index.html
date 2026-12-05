@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f7f8fa" />
+    <title>Hybrid RAG · Company Knowledge</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand-row">
+          <div class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></div>
+          <div><div class="brand-name">Knowledge Desk</div><div class="brand-subtitle">Company knowledge</div></div>
+          <button class="icon-button settings-button" id="settingsButton" title="API key settings" aria-label="API key settings">⚙</button>
+        </div>
+
+        <div class="workspace-label">YOUR WORKSPACE</div>
+        <div class="workspace-card">
+          <div class="workspace-dot"></div>
+          <div class="workspace-copy"><strong>Knowledge base</strong><span id="indexSummary">Connecting…</span></div>
+          <span class="live-indicator" title="API status"></span>
+        </div>
+
+        <div class="section-heading">
+          <div><span class="section-title">Documents</span><span class="count-pill" id="documentCount">0</span></div>
+          <button class="text-button" id="refreshButton" title="Refresh documents">↻</button>
+        </div>
+
+        <div class="drop-zone" id="dropZone" tabindex="0" role="button" aria-label="Upload documents">
+          <div class="upload-icon">↑</div>
+          <strong>Drop files to add</strong>
+          <span>PDF, Word, PowerPoint, Excel,<br />CSV, HTML, Markdown, or text</span>
+          <button class="outline-button" id="browseButton">Browse files</button>
+          <input id="fileInput" type="file" hidden multiple accept=".pdf,.docx,.pptx,.xlsx,.txt,.md,.html,.htm,.csv" />
+        </div>
+
+        <div class="document-list" id="documentList"><div class="list-empty">No documents indexed yet.</div></div>
+
+        <div class="sidebar-bottom">
+          <button class="demo-button" id="demoButton"><span>✦</span> Load sample documents</button>
+          <div class="stack-card">
+            <div class="stack-title">RETRIEVAL PIPELINE</div>
+            <div class="stack-item"><span class="stack-dot dense"></span>Dense embeddings</div>
+            <div class="stack-item"><span class="stack-dot lexical"></span>BM25 keyword search</div>
+            <div class="stack-item"><span class="stack-dot rerank"></span>Cross-encoder rerank</div>
+          </div>
+          <div class="privacy-note"><span>◉</span> Local index · configured LLMs receive passages.</div>
+        </div>
+      </aside>
+
+      <main class="main-panel">
+        <header class="topbar">
+          <div class="breadcrumbs"><span>Workspace</span><span class="crumb-separator">/</span><strong>Ask your documents</strong></div>
+          <div class="topbar-right"><span class="provider-pill" id="providerPill"><span class="provider-dot"></span> Checking models</span><button class="avatar" title="Local workspace">N</button></div>
+        </header>
+
+        <section class="conversation" id="conversation">
+          <div class="welcome-block" id="welcomeBlock">
+            <div class="eyebrow"><span class="eyebrow-spark">✦</span> ANSWERS GROUNDED IN YOUR FILES</div>
+            <h1>Ask your company<br /><span>anything.</span></h1>
+            <p class="welcome-copy">Search policies, guides, and internal docs in one place.<br />Every answer links back to its source.</p>
+
+            <div class="suggestion-grid">
+              <button class="suggestion" data-question="How many vacation days do employees receive, and how far ahead should they request them?">
+                <span class="suggestion-icon peach">◷</span><span><strong>People &amp; time off</strong><small>Vacation days and request timing</small></span><span class="suggestion-arrow">↗</span>
+              </button>
+              <button class="suggestion" data-question="What should I do if I suspect a security incident?">
+                <span class="suggestion-icon lavender">⌁</span><span><strong>Security guidance</strong><small>Report and respond to an incident</small></span><span class="suggestion-arrow">↗</span>
+              </button>
+              <button class="suggestion" data-question="When do I need to submit business expenses?">
+                <span class="suggestion-icon mint">▤</span><span><strong>Finance &amp; expenses</strong><small>Submission deadline and receipts</small></span><span class="suggestion-arrow">↗</span>
+              </button>
+            </div>
+
+            <div class="demo-hint" id="demoHint"><span>✦</span><span>New here? Load the sample docs in the sidebar to try a few questions.</span></div>
+          </div>
+
+          <div class="answer-area" id="answerArea" hidden></div>
+        </section>
+
+        <div class="composer-wrap">
+          <form class="composer" id="askForm">
+            <textarea id="questionInput" rows="1" maxlength="2000" placeholder="Ask a question about your documents…" aria-label="Ask a question"></textarea>
+            <div class="composer-footer"><span class="composer-hint">Answers use only your indexed documents</span><button class="send-button" id="sendButton" type="submit" aria-label="Send question"><span>↑</span></button></div>
+          </form>
+          <div class="footnote">AI can make mistakes. Check the cited passages for important decisions.</div>
+        </div>
+      </main>
+    </div>
+
+    <dialog class="settings-dialog" id="settingsDialog">
+      <form method="dialog" id="settingsForm">
+        <div class="dialog-top"><div><span class="dialog-kicker">CONNECTION</span><h2>Workspace access</h2></div><button class="icon-button" value="cancel" aria-label="Close">×</button></div>
+        <p>If this workspace requires an API key, enter it here. It is saved only in this browser.</p>
+        <label for="apiKeyInput">API key</label>
+        <div class="key-field"><input id="apiKeyInput" type="password" autocomplete="off" placeholder="Paste workspace key" /><button class="text-button" type="button" id="toggleKey">Show</button></div>
+        <div class="dialog-actions"><button class="outline-button" value="cancel">Cancel</button><button class="primary-button" id="saveKeyButton" value="default">Save key</button></div>
+      </form>
+    </dialog>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="/static/app.js" defer></script>
+  </body>
+</html>

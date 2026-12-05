@@ -1,0 +1,16 @@
+Metadata-Version: 2.4
+Name: hybrid-rag
+Version: 0.1.0
+Summary: A local-first, citation-aware hybrid RAG application for company documents.
+Requires-Python: >=3.11
+Requires-Dist: fastapi<1.0,>=0.115
+Requires-Dist: uvicorn[standard]<1.0,>=0.34
+Requires-Dist: python-multipart<1.0,>=0.0.20
+Requires-Dist: pydantic-settings<3.0,>=2.7
+Requires-Dist: httpx<1.0,>=0.28
+Requires-Dist: qdrant-client<2.0,>=1.13
+Requires-Dist: fastembed<1.0,>=0.7
+Requires-Dist: pypdf<7.0,>=5.1
+Requires-Dist: python-docx<2.0,>=1.1
+Requires-Dist: python-pptx<2.0,>=1.0
+Requires-Dist: openpyxl<4.0,>=3.1
